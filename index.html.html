@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI創作職能雷達測驗｜你是哪一種AI指揮官？</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-color: #705335; 
+            --line-green: #06C755; 
+            --bg-color: #fcfbf9;
+            --card-bg: #ffffff;
+            --text-color: #2b2b2b;
+            --muted-text: #666666;
+            --border-color: #e5e5e5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 30px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.4;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .intro-text {
+            font-size: 1rem;
+            color: var(--muted-text);
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .progress-container {
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 2px;
+            background-color: var(--border-color);
+            margin-right: 15px;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-color);
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: var(--muted-text);
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            display: none;
+        }
+
+        .quiz-card.active {
+            display: block;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-tag {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            border: 1px solid var(--border-color);
+            padding: 18px 25px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-color);
+            background-color: #fbfbfb;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .option-prefix {
+            font-weight: 500;
+            margin-right: 15px;
+            font-size: 0.9rem;
+        }
+
+        #result-page {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .result-badge {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .result-type {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .result-box {
+            text-align: left;
+            background-color: #fbfbfa;
+            border-left: 2px solid var(--primary-color);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .box-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .result-box ul {
+            list-style-position: inside;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            font-weight: 300;
+        }
+
+        .result-box ul li {
+            margin-bottom: 8px;
+        }
+
+        .line-cta-container {
+            margin: 35px 0 20px 0;
+            background: #f4f9f5;
+            border: 1px dashed var(--line-green);
+            padding: 25px;
+            border-radius: 4px;
+        }
+
+        .line-cta-text {
+            font-size: 0.95rem;
+            color: #2b2b2b;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .line-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--line-green);
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(6, 199, 85, 0.2);
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .line-btn:hover {
+            background-color: #05b04b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(6, 199, 85, 0.3);
+        }
+
+        .line-icon {
+            width: 22px;
+            height: 22px;
+            margin-right: 10px;
+            fill: white;
+        }
+
+        .quote-footer {
+            font-style: italic;
+            color: var(--muted-text);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 25px;
+        }
+
+        .restart-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--muted-text);
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .restart-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 25px 15px; }
+            h1 { font-size: 1.7rem; }
+            .quiz-card { padding: 25px 20px; }
+            .question-title { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header id="main-header">
+        <div class="subtitle">Yucoco's AI Academy</div>
+        <h1>AI 創作職能雷達測驗</h1>
+        <p class="intro-text">重新定義你與生成式 AI 的協作關係，探索你在未來數位浪潮中的真實指揮官人格。</p>
+    </header>
+
+    <div id="quiz-wrapper">
+        <div class="progress-container">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="progress-text" id="progress-text">01 / 12</div>
+        </div>
+
+        <div id="questions-container"></div>
+    </div>
+
+    <div id="result-page">
+        <div class="result-type" id="res-animal">ANIMAL TYPE</div>
+        <div class="result-badge" id="res-icon">🦥</div>
+        <div class="result-type" id="res-score-tag">SCORE</div>
+        <div class="result-title" id="res-title">AI小白探索型</div>
+        
+        <div class="result-box">
+            <div class="box-title" style="color: var(--accent-color);">核心特徵 ／ TYPE PROFILE</div>
+            <ul id="res-features"></ul>
+        </div>
+
+        <div class="result-box">
+            <div class="box-title" style="color: var(--primary-color);">進階建議 ／ STRATEGIC ADVICE</div>
+            <ul id="res-suggestions"></ul>
+        </div>
+
+        <div class="line-cta-container">
+            <div class="line-cta-text" id="line-cta-dynamic-text">🎁 恭喜完成測驗！截圖此畫面私訊郁可可老師，即可免費領取專屬驚喜好禮！</div>
+            <a href="https://lin.ee/RH74KNkf" target="_blank" class="line-btn">
+                <svg class="line-icon" viewBox="0 0 24 24">
+                    <path d="M24 10.304c0-5.231-5.384-9.487-12-9.487s-12 4.256-12 9.487c0 4.69 4.264 8.622 10.022 9.342.39.085.922.258 1.057.592.12.3.078.766.038 1.067l-.164 1.022c-.049.303-.238 1.187 1.021.648 1.258-.538 6.784-3.995 9.251-6.843 1.835-2.008 2.775-3.953 2.775-5.823zm-14.417 2.115h-1.892v-3.791c0-.181-.146-.327-.327-.327h-.326c-.18 0-.326.146-.326.327v4.444c0 .181.146.327.326.327h2.545c.18 0 .326-.146.326-.327v-.326c0-.181-.146-.327-.326-.327zm2.463 0h-1.246V8.628c0-.181-.146-.327-.327-.327h-.326c-.18 0-.327.146-.327.327v4.444c0 .181.147.327.327.327h1.9c.18 0 .326-.146.326-.327v-.326c0-.181-.147-.327-.327-.327zm2.846-4.118h-.327c-.18 0-.326.146-.326.327v4.444c0 .181.146.327.326.327h.327c.18 0 .326-.146.326-.327V8.628c0-.181-.146-.327-.326-.327zm4.192 0h-.357c-.12 0-.23.067-.286.175l-1.637 3.109V8.628c0-.181-.147-.327-.327-.327h-.326c-.18 0-.327.146-.327.327v4.444c0 .181.147.327.327.327h.358c.12 0 .23-.067.286-.176l1.636-3.108v2.957c0 .181.147.327.327.327h.326c.18 0 .327-.146.327-.327V8.628c0-.181-.147-.327-.327-.327z"/>
+                </svg>
+                領取專屬 AI 攻略策略
+            </a>
+        </div>
+
+        <button class="restart-btn" onclick="restartQuiz()">重新挑戰測驗</button>
+
+        <div class="quote-footer">
+            「真正厲害的人，不是會用AI的人，而是能指揮AI的人。」
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { section: "第一部分｜AI 直覺反應力", q: "當你拿到一個全新的 AI 工具時，你的第一直覺反應是？", options: ["直接亂玩探索，試試看邊界在哪", "先觀察社群或身邊的人怎麼使用", "深入研究它的提示詞（Prompt）背後邏輯", "立刻思考這工具能不能變現或導入工作賺錢"] },
+        { section: "第一部分｜AI 直覺反應力", q: "如果 AI 生成出來的圖片或內容怪怪的，你通常會？", options: ["不做調整，直接重新按一次生成", "果斷放棄，換去別的 AI 平台試試看", "仔細修改 Prompt 描述或參數細節", "退一步重新定義整體的風格與視覺方向"] },
+        { section: "第一部分｜AI 直覺反應力", q: "在日常工作或生活中，你最常呼叫 AI 幫你做什麼？", options: ["好玩有趣的改圖、占卜或單純娛樂", "幫忙撰寫文案、信件或整理長文筆記", "設計品牌視覺、社群內容或行銷素材", "優化自動化商業流程與多工系統建置"] },
+        { section: "第一部分｜AI 直覺反應力", q: "當 AI 連續幾次回答都不夠精準、無法滿足需求時，你會？", options: ["覺得它不好用，選擇直接放棄", "內心有點生氣，暫時把它關掉不理它", "換個更直白或不同的字眼重新問一次", "拆解核心問題，提供脈絡並分步驟提問"] },
+        { section: "第二部分｜AI 內容創作能力", q: "如果今天要製作一支爆款短影音，你會最先評估哪一點？", options: ["畫面的炫酷特效與視覺震撼度", "背景音樂（BGM）是否踩在熱門節奏上", "黃金 3 秒開頭能否留住觀眾的注意力", "整體的流量策略與後續的商業轉換漏斗"] },
+        { section: "第二部分｜AI 內容創作能力", q: "依據你的創作經驗，你認為寫好 Prompt 最關鍵的要素是？", options: ["字數要夠長，塞滿越多資訊越好", "使用英文撰寫的能力與專有名詞精準度", "邏輯結構與脈絡描述的清晰精準度", "文字能否引發 AI 生成出帶有情緒的共鳴"] },
+        { section: "第二部分｜AI 內容創作能力", q: "利用 AI 工具生成品牌圖像時，你最重視哪種指標？", options: ["畫面看起來好看、精緻、有美感", "物件與光影的處理是否足夠擬真", "不同批次生成出來的風格是否具備一致性", "這張圖片是否精準符合品牌目前的商業定位"] },
+        { section: "第二部分｜AI 內容創作能力", q: "當遇到一個完全沒有中文說明編寫的全新 AI 工具時，你通常會？", options: ["放在一旁，靜靜等待別人整理好教學", "主動上 YouTube 尋找國內外的教學影片", "自己動手逐一測試功能，做出一份成品", "反向拆解它的底層機制，研究它如何運作"] },
+        { section: "第三部分｜AI 整合與商業思維", q: "如果高端客戶或主管跟你說「我要高級感」，你的第一步是？", options: ["直覺地使用黑金風格或大理石紋路來呈現", "上網尋找知名精品品牌的現成風格來模仿", "進一步詢問其核心品牌的定位與受眾特特質", "直接為客戶規劃並建立一套完整的視覺策略"] },
+        { section: "第三部分｜AI 整合與商業思維", q: "你認為目前生成式 AI 對社會或個人最令人擔憂的是？", options: ["演算法與自動化會逐漸搶走大眾的工作機會", "技術迭代太快，讓人產生嚴重的學習焦慮", "網路上資訊真假難辨，容易引發信任危機", "過度依賴工具，導致人類逐漸失去深度思考力"] },
+        { section: "第三部分｜AI 整合與商業思維", q: "在規劃一個完整的行銷專案時，你會如何安排 AI 工作流？", options: ["挑選一個最上手的 AI 工具從頭做到尾", "看最近哪個工具最紅，就跟風把它套進來", "靈活調度不同的 AI 工具，讓它們各司其職", "為自己或團隊建立一套系統化的 AI SOP"] },
+        { section: "第三部分｜AI 整合與商業思維", q: "如果今天要從零經營你的個人品牌，你的內容策略是？", options: ["想到什麼發什麼，保持每天亂發的頻率", "密切追蹤目前的熱門話題，跟風創作內容", "深耕特定的核心內容定位，打造獨特人設", "精準佈局「流量大門 ＋ 商業變現」的閉環漏斗"] }
+    ];
+
+    let currentQuestion = 0;
+    let totalScore = 0;
+
+    function initQuiz() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        
+        quizData.forEach((data, index) => {
+            const card = document.createElement('div');
+            card.className = `quiz-card ${index === 0 ? 'active' : ''}`;
+            card.id = `q-card-${index}`;
+            
+            card.innerHTML = `
+                <div class="section-tag">${data.section}</div>
+                <div class="question-title">${index + 1}. ${data.q}</div>
+                <ul class="options-list">
+                    ${data.options.map((opt, i) => `
+                        <li class="option-item" onclick="selectOption(${index}, ${i + 1})">
+                            <span class="option-prefix">${String.fromCharCode(65 + i)}.</span>
+                            <span>${opt}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+            container.appendChild(card);
+        });
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const percent = ((currentQuestion + 1) / quizData.length) * 100;
+        
+        progressFill.style.width = `${percent}%`;
+        progressText.innerText = `${String(currentQuestion + 1).padStart(2, '0')} / ${quizData.length}`;
+    }
+
+    function selectOption(qIndex, score) {
+        totalScore += score;
+        
+        const currentCard = document.getElementById(`q-card-${qIndex}`);
+        setTimeout(() => {
+            currentCard.classList.remove('active');
+            currentQuestion++;
+
+            if (currentQuestion < quizData.length) {
+                document.getElementById(`q-card-${currentQuestion}`).classList.add('active');
+                updateProgress();
+            } else {
+                showResult();
+            }
+        }, 300);
+    }
+
+    function showResult() {
+        document.getElementById('quiz-wrapper').style.display = 'none';
+        document.getElementById('main-header').style.display = 'none';
+        const resultPage = document.getElementById('result-page');
+        resultPage.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        let title = "";
+        let animal = "";
+        let icon = "";
+        let features = [];
+        let suggestions = [];
+        let ctaText = "";
+
+        if (totalScore >= 12 && totalScore <= 20) {
+            title = "AI 小白探索型";
+            animal = "AI 樹懶型 🦥";
+            icon = "🦥";
+            features = ["對 AI 抱持高度興趣，喜歡嘗鮮新玩意", "容易被社群新奇的 AI 工具吸引目光", "在使用時主要以直覺操作為主，較少深究底層邏輯"];
+            suggestions = ["優先建立基礎的 Prompt 提示詞編寫能力", "刻意練習「拆解問題與提問」的邏輯思維", "不要盲目追逐新工具，專注培養『以終為始』的解決方案思維"];
+            ctaText = "🎁 樹懶也能變身指揮官！私訊可可老師 LINE 領取『新手速成 Prompt 萬用模板』，跨出升級第一步！";
+        } else if (totalScore >= 21 && totalScore <= 30) {
+            title = "AI 創作者進化型";
+            animal = "AI 狐狸型 🦊";
+            icon = "🦊";
+            features = ["已具備基本的內容產出能力（圖或文）", "對視覺美感、排版與品牌風格開始有概念", "能靈活將 AI 應用於社群貼文或日常工作素材中"];
+            suggestions = ["在創作中加入更多「商業與行銷策略」的思考", "提煉並建立屬於你個人的獨特內容美學風格", "開始練習跨平台、多工具的整合產出，擴大產能"];
+            ctaText = "🦊 聰明的狐狸進化中！私訊可可老師 LINE 領取『爆款短影音與自媒體變現策略指南』，讓流量真正變現！";
+        } else if (totalScore >= 31 && totalScore <= 40) {
+            title = "AI 導演調度型";
+            animal = "AI 章魚型 🐙";
+            icon = "🐙";
+            features = ["具備清晰的工具分工思維，知道何時該呼叫哪款 AI", "擁有強烈的流程邏輯，不依賴單一工具解決所有問題", "已開始嘗試在團隊或個人工作中建立系統化的創作工序"];
+            suggestions = ["進一步將現有工作流模組化，提煉出高效的 AI SOP", "學習如何透過 AI 賦能團隊，提升跨員協作的效率", "勇敢走向市場，積極發展商業接案與多元變現模式"];
+            ctaText = "🐙 八面玲瓏的章魚導演！私訊可可老師 LINE 預約『1對1 高效 AI 工作流與商業接案諮詢』，打造你的專屬 SOP！";
+        } else {
+            title = "AI 策略操盤型";
+            animal = "AI 指揮官型 👑";
+            icon = "👑";
+            features = ["擁有極強的 AI 工具整合力與全域調度視野", "擅長將品牌、流量與變現漏斗思維深刻融入 AI 生產力中", "能把 AI 當作策略武器，而非單純的代筆工具"];
+            suggestions = ["強烈建議經營個人 IP，擴大你在生成式 AI 領域的影響力", "將你的實戰經驗轉化，建立系統化的教學或顧問體系", "持續串聯商業資源，用 AI 技術打造無法被輕易複製的商業護城河"];
+            ctaText = "👑 頂尖的 AI 指揮官！私訊可可老師 LINE 洽談『高端品牌行銷與 AI IP 孵化深度合作企劃』，攜手打造商業護城河！";
+        }
+
+        document.getElementById('res-animal').innerText = `ANIMAL PERSONALITY ／ ${animal}`;
+        document.getElementById('res-icon').innerText = icon;
+        document.getElementById('res-score-tag').innerText = `TOTAL SCORE ／ ${totalScore} PTS`;
+        document.getElementById('res-title').innerText = title;
+        document.getElementById('line-cta-dynamic-text').innerText = ctaText;
+
+        const formatList = (targetId, arr) => {
+            const el = document.getElementById(targetId);
+            el.innerHTML = arr.map(item => `<li>${item}</li>`).join('');
+        };
+
+        formatList('res-features', features);
+        formatList('res-suggestions', suggestions);
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        totalScore = 0;
+        document.getElementById('result-page').style.display = 'none';
+        document.getElementById('quiz-wrapper').style.display = 'block';
+        document.getElementById('main-header').style.display = 'block';
+        initQuiz();
+    }
+
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>
